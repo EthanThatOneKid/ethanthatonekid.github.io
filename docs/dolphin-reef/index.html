@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- All that is left at the old address, ethanthatonekid.github.io/dolphin-reef. It sends players on with their saves. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Iridelphin has moved</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="canonical" href="https://iridelphin.etok.me/" />
+    <script>
+      const address = new URL('https://iridelphin.etok.me/')
+      address.search = location.search
+      try {
+        // Only once, so that a world deleted at the new address stays deleted. The saves stay here too.
+        const worlds = localStorage.getItem('dolphin-reef worlds')
+        const album = localStorage.getItem('dolphin-reef album')
+        if ((worlds || album) && !localStorage.getItem('dolphin-reef moved')) {
+          address.hash = 'saves=' + encodeURIComponent(JSON.stringify({ worlds, album }))
+          localStorage.setItem('dolphin-reef moved', 'yes')
+        }
+      } catch {
+        // Storage is blocked, so there are no saves.
+      }
+      location.replace(address)
+    </script>
+  </head>
+  <body>
+    <p>Dolphin Reef is now Iridelphin. <a href="https://iridelphin.etok.me/">Play it at iridelphin.etok.me</a></p>
+  </body>
+</html>
